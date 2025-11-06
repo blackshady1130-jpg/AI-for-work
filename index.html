@@ -5,16 +5,53 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='lucide lucide-brain'%3E%3Cpath d='M9.5 2A2.5 2.5 0 0 1 12 4.5v1.13a1 1 0 0 0 .5 1.71 2.5 2.5 0 0 1 2.5 2.5c0 .52-.17.99-.44 1.37'/%3E%3Cpath d='M14.5 2A2.5 2.5 0 0 0 12 4.5v1.13a1 1 0 0 1-.5 1.71 2.5 2.5 0 0 0-2.5 2.5c0 .52.17.99.44 1.37'/%3E%3Cpath d='M5 18H3.5a2.5 2.5 0 0 1-2.5-2.5V14c0-1.1.9-2 2-2h1'/%3E%3Cpath d='M19 18h1.5a2.5 2.5 0 0 0 2.5-2.5V14c0-1.1-.9-2-2-2h-1'/%3E%3Cpath d='M12 13.3a1 1 0 0 0-1 1V16a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-1.7a1 1 0 0 0-1-1Z'/%3E%3Cpath d='M9.55 13.44a2.5 2.5 0 0 1 0 4.12'/%3E%3Cpath d='M14.45 13.44a2.5 2.5 0 0 0 0 4.12'/%3E%3Cpath d='M12 22a2.5 2.5 0 0 1-2.5-2.5c0-.52.17.99-.44-1.37'/%3E%3Cpath d='M12 22a2.5 2.5 0 0 0 2.5-2.5c0-.52-.17.99-.44-1.37'/%3E%3C/svg%3E">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI 赋能提效内部指引 - 拥抱 AI，重塑工作流</title>
-    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
     <!-- 引入 Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+                    },
+                    colors: {
+                        brand: {
+                            50: "#eef5ff",
+                            100: "#dbe8ff",
+                            200: "#b6d0ff",
+                            300: "#8caeff",
+                            400: "#6287ff",
+                            500: "#3b5dff",
+                            600: "#2b46db",
+                            700: "#1f33b7",
+                            800: "#15228f",
+                            900: "#0c1566",
+                        },
+                    },
+                    boxShadow: {
+                        glow: "0 20px 45px -20px rgba(59, 93, 255, 0.55)",
+                    },
+                },
+            },
+        };
+    </script>
+
     <!-- 内联自定义样式和动画 -->
     <style>
         /* 基础样式应用 */
         body {
-            background-color: #f8fafc; /* slate-50 */
-            color: #0f172a; /* slate-900 */
+            background: radial-gradient(circle at 20% 20%, rgba(59, 93, 255, 0.08), transparent 40%),
+                radial-gradient(circle at 80% 10%, rgba(147, 197, 253, 0.12), transparent 45%), #f8fafc;
+            color: #0f172a;
         }
 
         /* 自定义动画 */
@@ -31,13 +68,74 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
         }
+
+        .hero-gradient {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2rem;
+        }
+
+        .hero-gradient::before,
+        .hero-gradient::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 9999px;
+            filter: blur(120px);
+            opacity: 0.55;
+            z-index: 0;
+        }
+
+        .hero-gradient::before {
+            background: #8caeff;
+            top: -160px;
+            right: -160px;
+        }
+
+        .hero-gradient::after {
+            background: #38bdf8;
+            bottom: -180px;
+            left: -120px;
+        }
+
+        .section-divider {
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, rgba(59, 93, 255, 0.12), transparent 65%);
+            opacity: 0.5;
+        }
+
+        .card-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-sheen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: translateX(-120%);
+            transition: transform 0.6s ease;
+        }
+
+        .card-sheen:hover::before {
+            transform: translateX(120%);
+        }
     </style>
 </head>
 
-<body class="min-h-screen bg-slate-50">
+<body class="min-h-screen font-sans">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+    <nav id="site-nav" class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 supports-backdrop-filter transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center space-x-2">
@@ -46,73 +144,115 @@
                     <span class="text-xl font-bold text-slate-900">AI 赋能指引</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="#intro" class="text-slate-600 hover:text-blue-600 transition-colors">开始</a>
-                    <a href="#tools" class="text-slate-600 hover:text-blue-600 transition-colors">推荐工具</a>
-                    <a href="#showcase" class="text-slate-600 hover:text-blue-600 transition-colors">应用场景</a>
-                    <a href="#principles" class="text-slate-600 hover:text-blue-600 transition-colors">协作原则</a>
+                    <a href="#intro" class="text-slate-600 hover:text-brand-500 transition-colors">开始</a>
+                    <a href="#tools" class="text-slate-600 hover:text-brand-500 transition-colors">推荐工具</a>
+                    <a href="#showcase" class="text-slate-600 hover:text-brand-500 transition-colors">应用场景</a>
+                    <a href="#principles" class="text-slate-600 hover:text-brand-500 transition-colors">协作原则</a>
                 </div>
+                <button
+                    type="button"
+                    class="md:hidden inline-flex items-center justify-center rounded-md border border-slate-200 p-2 text-slate-500 hover:text-brand-500 hover:border-brand-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+                    aria-controls="mobile-menu"
+                    aria-expanded="false"
+                    id="mobile-menu-button"
+                >
+                    <span class="sr-only">切换导航菜单</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.75h16.5M3.75 12h16.5M3.75 18.25h16.5" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden close-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="md:hidden" id="mobile-menu" hidden>
+            <div class="space-y-1 px-4 pb-4 pt-2 bg-white/95 border-t border-slate-200 shadow-lg">
+                <a href="#intro" class="block rounded-md px-3 py-2 text-base font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">开始</a>
+                <a href="#tools" class="block rounded-md px-3 py-2 text-base font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">推荐工具</a>
+                <a href="#showcase" class="block rounded-md px-3 py-2 text-base font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">应用场景</a>
+                <a href="#principles" class="block rounded-md px-3 py-2 text-base font-medium text-slate-600 hover:bg-brand-50 hover:text-brand-600">协作原则</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="intro" class="py-20 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto text-center animate-fade-in-up">
-            <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-6">拥抱 AI，重塑工作流</h1>
-            <p class="text-xl text-slate-600 mb-8 max-w-3xl mx-auto">
-                AI 已经从概念走向落地，正在成为提升日常工作效率、拓展专业视野的重要工具。 本指引旨在帮助团队同事们快速了解 AI 的能力，并聚焦于产品团队日常工作场景，通过工具与案例的推荐，快速开启 AI 在日常工作的应用实践。
-            </p>
-            <a href="#tools" class="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3 text-lg rounded-md">
-                开始探索
-                <!-- SVG Icon: ChevronRight -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="m9 18 6-6-6-6"/></svg>
-            </a>
+    <section id="intro" class="relative py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="hero-gradient bg-gradient-to-br from-brand-900/90 via-brand-700/80 to-brand-600/90 text-white shadow-glow p-10 md:p-16">
+                <div class="relative z-[1] text-center space-y-6 animate-fade-in-up">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-medium tracking-wide">
+                        <span class="flex h-2 w-2 rounded-full bg-emerald-300"></span>
+                        让 AI 成为你的协作伙伴
+                    </span>
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">拥抱 AI，重塑工作流</h1>
+                    <p class="text-lg md:text-xl text-white/80 max-w-3xl mx-auto">
+                        AI 已经从概念走向落地，正在成为提升日常工作效率、拓展专业视野的重要工具。本指引帮助团队同事快速了解 AI 的能力，并聚焦产品团队日常场景，通过工具与案例推荐，迅速开启 AI 应用实践。
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+                        <a
+                            href="#tools"
+                            class="group inline-flex items-center justify-center rounded-full bg-white px-8 py-3 text-base font-semibold text-brand-700 transition duration-300 hover:-translate-y-0.5 hover:bg-slate-100"
+                        >
+                            开始探索
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 transition-transform group-hover:translate-x-1"><path d="m9 18 6-6-6-6"/></svg>
+                        </a>
+                        <a
+                            href="#showcase"
+                            class="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3 text-base font-semibold text-white transition duration-300 hover:bg-white/10"
+                        >
+                            查看实践案例
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Core Process -->
-    <section class="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-3xl font-bold text-center text-slate-900 mb-12">AI 工具的核心使用流程</h2>
+            <h2 class="text-3xl font-bold text-center text-slate-900 mb-4">AI 工具的核心使用流程</h2>
+            <p class="text-center text-slate-500 max-w-2xl mx-auto mb-12">将 AI 视作流程协作伙伴，从理解到落地每一步都可获得助力。以下三个步骤是我们总结出的高效实践闭环。</p>
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Card 1 -->
-                <div class="text-center p-6 border rounded-lg shadow-sm">
-                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div class="group card-sheen text-center p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="w-14 h-14 bg-brand-50 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-600">
                         <!-- SVG Icon: Target -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                     </div>
                     <h3 class="text-xl font-semibold text-slate-900 mb-2">理解任务</h3>
                     <p class="text-slate-600">清晰地定义你的目标是什么？(What)</p>
                 </div>
                 <!-- Card 2 -->
-                <div class="text-center p-6 border rounded-lg shadow-sm">
-                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div class="group card-sheen text-center p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="w-14 h-14 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600">
                         <!-- SVG Icon: Lightbulb -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600"><path d="M15 14c.2-1 .7-1.7 1.5-2.5C17.7 10.2 18 9 18 7c0-2.2-1.8-4-4-4S10 4.8 10 7c0 2 .3 3.2 1.5 4.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5C17.7 10.2 18 9 18 7c0-2.2-1.8-4-4-4S10 4.8 10 7c0 2 .3 3.2 1.5 4.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                     </div>
                     <h3 class="text-xl font-semibold text-slate-900 mb-2">需求拆解</h3>
                     <p class="text-slate-600">将大任务拆解成 AI 可以理解和执行的小步骤。(How)</p>
                 </div>
                 <!-- Card 3 -->
-                <div class="text-center p-6 border rounded-lg shadow-sm">
-                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div class="group card-sheen text-center p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="w-14 h-14 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4 text-purple-600">
                         <!-- SVG Icon: Zap -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-600"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                     </div>
-                    <h3 class="text-xl font-semibold text-slate-900 mb-2">区分场景</h3>
-                    <p class="text-slate-600">根据任务类型，选择最合适的工具和方法。(Which Tool)</p>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-2">快速验证</h3>
+                    <p class="text-slate-600">用数据和原型快速验证结果是否达成目标。(Result)</p>
                 </div>
             </div>
-            <div class="mt-12 p-6 bg-blue-50 rounded-lg">
-                <p class="text-blue-800 text-center font-medium">
-                    <strong>核心提示：</strong>AI 并非万能，而是对任务理解与执行的有效放大器。你对任务的理解和拆解越清晰，AI 给你的结果就越精准。
+            <div class="mt-12 p-6 bg-white/80 backdrop-blur-md border border-brand-100 rounded-2xl shadow-sm">
+                <p class="text-slate-600 text-center text-sm">
+                    <strong class="font-semibold text-brand-700">核心提示：</strong>AI 并非万能，而是对任务理解与执行的有效放大器。你对任务的理解和拆解越清晰，AI 给你的结果就越精准。
                 </p>
             </div>
         </div>
     </section>
 
     <!-- Tools Section -->
-    <section id="tools" class="py-12 px-4 sm:px-6 lg:px-8">
+    <section id="tools" class="py-16 px-4 sm:px-6 lg:px-8 section-divider">
         <div class="max-w-7xl mx-auto">
             <h2 class="text-3xl font-bold text-center text-slate-900 mb-4">推荐工具</h2>
             <p class="text-center text-slate-600 mb-12 max-w-3xl mx-auto">市面上的 AI 工具层出不穷，为了方便大家快速上手，我们聚焦于以下三款外部工具，并特别推荐公司内部的 AI 平台。</p>
@@ -120,57 +260,69 @@
             <!-- 外部工具 -->
             <div class="grid md:grid-cols-3 gap-8">
                 <!-- Gemini Card -->
-                <div class="p-6 border rounded-lg shadow-sm hover:shadow-lg transition-shadow">
-                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white mb-4">
-                        <!-- SVG Icon: Brain -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v1.13a1 1 0 0 0 .5 1.71 2.5 2.5 0 0 1 2.5 2.5c0 .52-.17.99-.44 1.37"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v1.13a1 1 0 0 1-.5 1.71 2.5 2.5 0 0 0-2.5 2.5c0 .52.17.99.44 1.37"/><path d="M5 18H3.5a2.5 2.5 0 0 1-2.5-2.5V14c0-1.1.9-2 2-2h1"/><path d="M19 18h1.5a2.5 2.5 0 0 0 2.5-2.5V14c0-1.1-.9-2-2-2h-1"/><path d="M12 13.3a1 1 0 0 0-1 1V16a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-1.7a1 1 0 0 0-1-1Z"/><path d="M9.55 13.44a2.5 2.5 0 0 1 0 4.12"/><path d="M14.45 13.44a2.5 2.5 0 0 0 0 4.12"/><path d="M12 22a2.5 2.5 0 0 1-2.5-2.5c0-.52.17.99-.44-1.37"/><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5c0-.52-.17.99-.44-1.37"/></svg>
+                <div class="group card-sheen p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
+                                <!-- SVG Icon: Brain -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v1.13a1 1 0 0 0 .5 1.71 2.5 2.5 0 0 1 2.5 2.5c0 .52-.17.99-.44 1.37"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v1.13a1 1 0 0 1-.5 1.71 2.5 2.5 0 0 0-2.5 2.5c0 .52.17.99.44 1.37"/><path d="M5 18H3.5a2.5 2.5 0 0 1-2.5-2.5V14c0-1.1.9-2 2-2h1"/><path d="M19 18h1.5a2.5 2.5 0 0 0 2.5-2.5V14c0-1.1-.9-2-2-2h-1"/><path d="M12 13.3a1 1 0 0 0-1 1V16a1 1 0 0 0 1 1h0a1 1 0 0 0 1-1v-1.7a1 1 0 0 0-1-1Z"/><path d="M9.55 13.44a2.5 2.5 0 0 1 0 4.12"/><path d="M14.45 13.44a2.5 2.5 0 0 0 0 4.12"/><path d="M12 22a2.5 2.5 0 0 1-2.5-2.5c0-.52.17.99-.44-1.37"/><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5c0-.52-.17.99-.44-1.37"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-900">Gemini</h3>
+                                <p class="text-xs uppercase tracking-wide text-slate-400">多模态通用助手</p>
+                            </div>
+                        </div>
+                        <span class="bg-brand-100 text-brand-700 text-xs font-medium px-2.5 py-0.5 rounded-full">免费</span>
                     </div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xl font-semibold text-slate-900">Gemini</h3>
-                        <span class="bg-slate-900 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">免费</span>
-                    </div>
-                    <p class="text-slate-500 mb-4">Google 出品，多模态能力强大，尤其擅长处理文档、音视频分析和创意性文本生成</p>
-                    <p class="text-sm text-slate-600 mb-4">有 Google 账号即可使用</p>
-                    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50">
+                    <p class="text-slate-600 leading-relaxed mb-4">Google 出品，多模态能力强大，尤其擅长处理文档、音视频分析和创意性文本生成。</p>
+                    <p class="text-sm text-slate-500 mb-6">有 Google 账号即可使用</p>
+                    <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-brand-200 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-600 transition hover:bg-brand-50">
                         访问官网
-                        <!-- SVG Icon: ExternalLink -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                     </a>
                 </div>
                 <!-- Manus Card -->
-                <div class="p-6 border rounded-lg shadow-sm hover:shadow-lg transition-shadow">
-                    <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white mb-4">
-                        <!-- SVG Icon: Code -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <div class="group card-sheen p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+                                <!-- SVG Icon: Code -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-900">Manus</h3>
+                                <p class="text-xs uppercase tracking-wide text-slate-400">自动执行专家</p>
+                            </div>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-700 text-xs font-medium px-2.5 py-0.5 rounded-full">免费</span>
                     </div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xl font-semibold text-slate-900">Manus</h3>
-                        <span class="bg-slate-900 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">免费</span>
-                    </div>
-                    <p class="text-slate-500 mb-4">强大的通用 Agent，擅长执行代码、数据分析、网络自动化等复杂任务，能够将思路快速转化为可执行方案</p>
-                    <p class="text-sm text-slate-600 mb-4">注册即可使用</p>
-                    <a href="https://manus.im" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50">
+                    <p class="text-slate-600 leading-relaxed mb-4">强大的通用 Agent，擅长执行代码、数据分析、网络自动化等复杂任务，能够将思路快速转化为可执行方案。</p>
+                    <p class="text-sm text-slate-500 mb-6">注册即可使用</p>
+                    <a href="https://manus.im" target="_blank" rel="noopener noreferrer" class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-4 py-2 text-sm font-semibold text-emerald-600 transition hover:bg-emerald-50">
                         访问官网
-                        <!-- SVG Icon: ExternalLink -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                     </a>
                 </div>
                 <!-- Flowith Card -->
-                <div class="p-6 border rounded-lg shadow-sm hover:shadow-lg transition-shadow">
-                    <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white mb-4">
-                        <!-- SVG Icon: Zap -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <div class="group card-sheen p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-purple-600">
+                                <!-- SVG Icon: Zap -->
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-slate-900">Flowith</h3>
+                                <p class="text-xs uppercase tracking-wide text-slate-400">工作流自动化平台</p>
+                            </div>
+                        </div>
+                        <span class="bg-purple-100 text-purple-700 text-xs font-medium px-2.5 py-0.5 rounded-full">需要付费</span>
                     </div>
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xl font-semibold text-slate-900">Flowith</h3>
-                        <span class="bg-slate-200 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-full">需要付费</span>
-                    </div>
-                    <p class="text-slate-500 mb-4">优秀的工作流自动化平台，可以将多个 AI 任务串联起来，实现高度定制化的复杂流程</p>
-                    <p class="text-sm text-slate-600 mb-4">适合有深度、定制化需求的场景</p>
-                    <a href="https://flowith.io" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-md text-slate-700 bg-white hover:bg-slate-50">
+                    <p class="text-slate-600 leading-relaxed mb-4">优秀的工作流自动化平台，可以将多个 AI 任务串联起来，实现高度定制化的复杂流程。</p>
+                    <p class="text-sm text-slate-500 mb-6">适合有深度、定制化需求的场景</p>
+                    <a href="https://flowith.io" target="_blank" rel="noopener noreferrer" class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-purple-200 bg-white/80 px-4 py-2 text-sm font-semibold text-purple-600 transition hover:bg-purple-50">
                         访问官网
-                        <!-- SVG Icon: ExternalLink -->
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:translate-x-1"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                     </a>
                 </div>
             </div>
@@ -199,7 +351,7 @@
     </section>
 
     <!-- Showcase Section -->
-    <section id="showcase" class="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="showcase" class="py-16 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-slate-900">应用场景: AI 赋能产品团队的三大核心环节</h2>
@@ -217,7 +369,7 @@
                 </div>
                 <div class="grid md:grid-cols-3 gap-8">
                     <!-- Card 1.1 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full mb-3">Gemini</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">深度研究与竞品分析</h4>
@@ -228,7 +380,7 @@
                         </div>
                     </div>
                     <!-- Card 1.2 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full mb-3">Gemini</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">创意脑暴与观点碰撞</h4>
@@ -239,7 +391,7 @@
                         </div>
                     </div>
                     <!-- Card 1.3 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full mb-3">Gemini / Flowith</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">会议纪要与信息解读</h4>
@@ -250,7 +402,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-brand-50 via-white to-brand-50/70 border border-brand-100 shadow-sm backdrop-blur">
                     <h5 class="text-lg font-semibold text-blue-800 mb-3">更多脑暴案例</h5>
                     <ul class="list-disc list-inside space-y-2 text-slate-600">
                         <li><b class="font-semibold text-slate-700">前沿技术解读:</b> 上传最新的技术发布会视频或论文 ，让AI作为技术专家，与你进行Q&A式探讨，快速掌握核心要点。</li>
@@ -270,7 +422,7 @@
                 </div>
                 <div class="grid md:grid-cols-3 gap-8">
                     <!-- Card 2.1 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-green-800 bg-green-100 rounded-full mb-3">Gemini / Lovart</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">UI草图快速生成</h4>
@@ -281,7 +433,7 @@
                         </div>
                     </div>
                     <!-- Card 2.2 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-green-800 bg-green-100 rounded-full mb-3">Flowith / Manus</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">可交互Web原型Demo</h4>
@@ -292,7 +444,7 @@
                         </div>
                     </div>
                     <!-- Card 2.3 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-green-800 bg-green-100 rounded-full mb-3">Flowith / Manus</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">PRD与PPT草稿撰写</h4>
@@ -303,7 +455,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-8 p-6 bg-green-50 rounded-lg border border-green-200">
+                <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-emerald-50 via-white to-emerald-50/70 border border-emerald-100 shadow-sm backdrop-blur">
                     <h5 class="text-lg font-semibold text-green-800 mb-3">更多脑暴案例</h5>
                     <ul class="list-disc list-inside space-y-2 text-slate-600">
                         <li><b class="font-semibold text-slate-700">产品路线图（Roadmap ）规划:</b> 输入季度目标和关键任务点，让AI辅助生成结构化、可视化的产品路线图草案。</li>
@@ -323,7 +475,7 @@
                 </div>
                 <div class="grid md:grid-cols-3 gap-8">
                     <!-- Card 3.1 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-red-800 bg-red-100 rounded-full mb-3">Flowith / Manus</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">轻量级工具开发</h4>
@@ -334,7 +486,7 @@
                         </div>
                     </div>
                     <!-- Card 3.2 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-red-800 bg-red-100 rounded-full mb-3">Flowith / Manus</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">批量数据获取与监控</h4>
@@ -345,7 +497,7 @@
                         </div>
                     </div>
                     <!-- Card 3.3 -->
-                    <div class="flex flex-col h-full bg-white rounded-lg shadow-md border border-slate-200 hover:shadow-lg transition-shadow">
+                    <div class="group card-sheen flex flex-col h-full rounded-2xl border border-transparent bg-white/90 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                         <div class="p-6 flex-grow">
                             <span class="inline-block px-3 py-1 text-xs font-semibold text-red-800 bg-red-100 rounded-full mb-3">Manus</span>
                             <h4 class="text-lg font-semibold text-slate-900 mb-2">数据清洗与分析</h4>
@@ -356,7 +508,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-8 p-6 bg-red-50 rounded-lg border border-red-200">
+                <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-rose-50 via-white to-rose-50/70 border border-rose-100 shadow-sm backdrop-blur">
                     <h5 class="text-lg font-semibold text-red-800 mb-3">更多脑暴案例</h5>
                     <ul class="list-disc list-inside space-y-2 text-slate-600">
                         <li><b class="font-semibold text-slate-700">API接口调用与测试:</b> 让AI根据API文档生成不同语言的调用代码 ，并编写单元测试用例，加速服务对接与联调过程。</li>
@@ -368,13 +520,13 @@
     </section>
 
     <!-- Principles Section -->
-    <section id="principles" class="py-12 px-4 sm:px-6 lg:px-8">
+    <section id="principles" class="py-16 px-4 sm:px-6 lg:px-8 section-divider">
         <div class="max-w-7xl mx-auto">
             <h2 class="text-3xl font-bold text-center text-slate-900 mb-4">协作原则</h2>
-            <p class="text-center text-slate-600 mb-12 max-w-4xl mx-auto">当前正处于技术快速变革的阶段。要真正让 AI 在整个团队中开花结果，我们需要将它视为一种新的工作方式，而不仅仅是工具。 结合 <a href="https://mp.weixin.qq.com/s/QizUGv5QY2JRwb2ZZoFHBw" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">OpenAI 的最新洞察</a >，我们提出三大核心要务：</p >
+            <p class="text-center text-slate-600 mb-12 max-w-4xl mx-auto">当前正处于技术快速变革的阶段。要真正让 AI 在整个团队中开花结果，我们需要将它视为一种新的工作方式，而不仅仅是工具。 结合 <a href="https://mp.weixin.qq.com/s/QizUGv5QY2JRwb2ZZoFHBw" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline font-medium">OpenAI 的最新洞察</a>，我们提出三大核心要务：</p>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Principle Cards -->
-                <div class="p-6 border rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                <div class="group card-sheen p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white mb-4">
                         <!-- SVG Icon: Target -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
@@ -383,7 +535,7 @@
                     <p class="font-medium text-slate-500 mb-2">明确方向</p>
                     <p class="text-slate-600">OpenAI的白皮书提到，推广 AI 的目的是为了提质增效、开拓视野。硅谷的高层管理者将带头在日常工作中使用 AI，为大家做出示范。</p>
                 </div>
-                <div class="p-6 border rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                <div class="group card-sheen p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white mb-4">
                         <!-- SVG Icon: Lightbulb -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5C17.7 10.2 18 9 18 7c0-2.2-1.8-4-4-4S10 4.8 10 7c0 2 .3 3.2 1.5 4.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
@@ -392,7 +544,7 @@
                     <p class="font-medium text-slate-500 mb-2">全员上手</p>
                     <p class="text-slate-600">本指引可作为实际培训的参考材料，OpenAI在材料中鼓励大家成立"AI 兴趣小组"，并指定乐于分享的同事作为"AI 大使"，带动大家在工作中进行常态化的 AI 实验。</p>
                 </div>
-                <div class="p-6 border rounded-lg shadow-sm hover:shadow-lg transition-shadow">
+                <div class="group card-sheen p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-white mb-4">
                         <!-- SVG Icon: Share2 -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
@@ -406,23 +558,23 @@
     </section>
 
     <!-- Final Notes -->
-    <section class="py-12 px-4 sm:px-6 lg:px-8">
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
         <div class="max-w-4xl mx-auto">
             <h2 class="text-3xl font-bold text-center text-slate-900 mb-8">最后，也是最重要的</h2>
             <div class="grid md:grid-cols-3 gap-6">
-                <div class="text-center p-6 border rounded-lg">
+                <div class="group card-sheen text-center p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <!-- SVG Icon: Lightbulb -->
                     <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600 mx-auto mb-4"><path d="M15 14c.2-1 .7-1.7 1.5-2.5C17.7 10.2 18 9 18 7c0-2.2-1.8-4-4-4S10 4.8 10 7c0 2 .3 3.2 1.5 4.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                     <h3 class="text-xl font-semibold text-green-900">大胆尝试</h3>
                     <p class="text-slate-600 mt-2">不要害怕犯错，大胆地去提问、去"折腾"这些 AI 工具。最好的学习方式就是在实践中学习。</p>
                 </div>
-                <div class="text-center p-6 border rounded-lg">
+                <div class="group card-sheen text-center p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <!-- SVG Icon: Target -->
                     <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600 mx-auto mb-4"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                     <h3 class="text-xl font-semibold text-blue-900">认清边界</h3>
                     <p class="text-slate-600 mt-2">AI 不是万能的。它的回答可能存在偏差，它的能力也有其边界。一切的开始，源于你对需求的清晰思考。</p>
                 </div>
-                <div class="text-center p-6 border rounded-lg">
+                <div class="group card-sheen text-center p-6 border border-transparent rounded-2xl bg-white/80 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
                     <!-- SVG Icon: Shield -->
                     <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-600 mx-auto mb-4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
                     <h3 class="text-xl font-semibold text-red-900">安全第一</h3>
@@ -431,12 +583,21 @@
             </div>
             <div class="mt-12 text-center">
                 <p class="text-xl text-slate-700 mb-6">通过持续实践探索 AI 的应用边界，共同创造更大价值</p>
-                <a href="#intro" class="inline-block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold px-8 py-3 rounded-md">
+                <a href="#intro" class="inline-block rounded-full bg-gradient-to-r from-brand-500 to-purple-500 px-8 py-3 font-semibold text-white shadow-lg shadow-brand-500/40 transition hover:-translate-y-1 hover:shadow-xl hover:from-brand-600 hover:to-purple-600">
                     重新开始探索
                 </a>
             </div>
         </div>
     </section>
+
+    <button
+        id="back-to-top"
+        class="fixed bottom-6 right-6 z-40 hidden rounded-full bg-brand-500 p-3 text-white shadow-lg shadow-brand-500/40 transition hover:bg-brand-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
+        type="button"
+    >
+        <span class="sr-only">返回顶部</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/><path d="M12 9v12"/></svg>
+    </button>
 
     <!-- Footer -->
     <footer class="py-8 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white">
@@ -450,5 +611,45 @@
         </div>
     </footer>
 
+    <script>
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = menuButton?.querySelector('.menu-icon');
+        const closeIcon = menuButton?.querySelector('.close-icon');
+        const backToTop = document.getElementById('back-to-top');
+        const nav = document.getElementById('site-nav');
+
+        const toggleMenu = (forceClose = false) => {
+            if (!menuButton || !mobileMenu) return;
+            const isOpen = forceClose ? true : menuButton.getAttribute('aria-expanded') === 'true';
+            const nextState = forceClose ? false : !isOpen;
+            menuButton.setAttribute('aria-expanded', String(nextState));
+            mobileMenu.hidden = !nextState;
+            menuIcon?.classList.toggle('hidden', nextState);
+            closeIcon?.classList.toggle('hidden', !nextState);
+        };
+
+        menuButton?.addEventListener('click', () => toggleMenu());
+        mobileMenu?.querySelectorAll('a').forEach((link) =>
+            link.addEventListener('click', () => toggleMenu(true))
+        );
+
+        window.addEventListener('scroll', () => {
+            const offset = window.scrollY || document.documentElement.scrollTop;
+            if (nav) {
+                const elevate = offset > 12;
+                nav.classList.toggle('shadow-lg', elevate);
+                nav.classList.toggle('border-slate-200', !elevate);
+                nav.classList.toggle('border-transparent', elevate);
+            }
+            if (backToTop) {
+                backToTop.classList.toggle('hidden', offset < 320);
+            }
+        });
+
+        backToTop?.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>
